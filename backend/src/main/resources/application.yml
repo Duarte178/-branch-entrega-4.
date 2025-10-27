@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/twin_db
+    username: twin_user
+    password: twin_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+security:
+  jwt:
+    secret: "troque-esta-chave-para-uma-bem-grande-e-segura-32+chars"
+    expiration: 86400000
+
+logging:
+  level:
+    org.hibernate.SQL: warn
